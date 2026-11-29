@@ -19,6 +19,12 @@ export function getVolume() {
 }
 
 export async function initAudio(audioElement) {
+    // Su Android TV evita il dirottamento Web Audio (AAudio su HAL MediaTek può andare in underrun/stallo a 0:00):
+    // lascia riprodurre <audio> tramite la pipeline nativa AudioTrack hardware di Android.
+    if (window.AndroidMediaBridge?.isTvMode?.()) {
+        if (audioElement) audioElement.volume = currentVolume;
+        return null;
+    }
     if (!audioContext) {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
         const source = audioContext.createMediaElementSource(audioElement);

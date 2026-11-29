@@ -1,5 +1,7 @@
-// events/libraryRenderer.js - Rendering dettagli, elenchi raggruppati e tracce plain
+// events/libraryRenderer.js - Rendering ottimizzato (DocumentFragment + paginazione DOM per 3000+ brani)
 import * as pl from '../data/playlist.js';
+
+const PAGE_SIZE = 80;
 
 export function groupByKey(list, keyGetter) {
     const map = new Map();
@@ -32,6 +34,7 @@ export function renderGroupDetail(container, allTracks, groupName, isArtist, onB
 }
 
 export function renderMapList(container, map, icon, colorClass, onSelect, onPlayAll) {
+    const frag = document.createDocumentFragment();
     Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0])).forEach(([name, trackList]) => {
         const div = document.createElement('div');
         div.className = 'p-2 bg-theme-bg/60 hover:bg-theme-accent hover:text-white rounded text-xs font-semibold flex items-center justify-between gap-1.5 transition-colors cursor-pointer touch-manipulation group';
@@ -47,18 +50,38 @@ export function renderMapList(container, map, icon, colorClass, onSelect, onPlay
         `;
         div.querySelector('.play-grp-btn').onclick = (e) => { e.stopPropagation(); onPlayAll(trackList); };
         div.onclick = () => onSelect(name);
-        container.appendChild(div);
+        frag.appendChild(div);
     });
+    container.appendChild(frag);
 }
 
+/** Renderizza le tracce a blocchi di PAGE_SIZE elementi con DocumentFragment per mantenere 60 FPS su Android */
 export function renderPlainTracks(container, tracks, loadTrackCb, renderUICb) {
-    tracks.forEach((track, idx) => {
-        const row = document.createElement('div');
-        row.className = 'group flex items-center justify-between gap-1.5 p-2 hover:bg-theme-accent hover:text-white rounded text-xs font-semibold transition-colors cursor-pointer touch-manipulation';
-        const artist = track.artist ? `<span class="opacity-60 text-[10px] ml-1">(${track.artist})</span>` : '';
-        row.innerHTML = `<div class="flex items-center gap-2 truncate flex-1 min-w-0"><i class="fas fa-music text-acid-pink group-hover:text-white text-sm shrink-0"></i><span class="truncate">${track.title}</span>${artist}</div><button class="p-1 px-2 text-white bg-black/40 hover:bg-black/80 rounded add-btn shrink-0" title="Aggiungi"><i class="fas fa-plus text-[10px]"></i></button>`;
-        row.onclick = () => { pl.setPlaylists(tracks); renderUICb(); loadTrackCb(idx, true); };
-        row.querySelector('.add-btn').onclick = (e) => { e.stopPropagation(); pl.currentPlaylist.push(track); renderUICb(); };
-        container.appendChild(row);
-    });
+    let offset = 0;
+
+    const appendChunk = () => {
+        const end = Math.min(offset + PAGE_SIZE, tracks.length);
+        const frag = document.createDocumentFragment();
+        for (let idx = offset; idx < end; idx++) {
+            const track = tracks[idx];
+            const row = document.createElement('div');
+            row.className = 'group flex items-center justify-between gap-1.5 p-2 hover:bg-theme-accent hover:text-white rounded text-xs font-semibold transition-colors cursor-pointer touch-manipulation';
+            const artist = track.artist ? `<span class="opacity-60 text-[10px] ml-1">(${track.artist})</span>` : '';
+            row.innerHTML = `<div class="flex items-center gap-2 truncate flex-1 min-w-0"><i class="fas fa-music text-acid-pink group-hover:text-white text-sm shrink-0"></i><span class="truncate">${track.title}</span>${artist}</div><button class="p-1 px-2 text-white bg-black/40 hover:bg-black/80 rounded add-btn shrink-0" title="Aggiungi"><i class="fas fa-plus text-[10px]"></i></button>`;
+            row.onclick = () => { pl.setPlaylists(tracks); renderUICb(); loadTrackCb(idx, true); };
+            row.querySelector('.add-btn').onclick = (e) => { e.stopPropagation(); pl.currentPlaylist.push(track); renderUICb(); };
+            frag.appendChild(row);
+        }
+        offset = end;
+        if (offset < tracks.length) {
+            const moreBtn = document.createElement('button');
+            moreBtn.className = 'w-full mt-1 py-2 px-3 bg-box-bg hover:bg-theme-accent hover:text-white border border-box-border rounded text-xs font-bold transition-colors touch-manipulation';
+            moreBtn.textContent = `Mostra altri brani (${offset} / ${tracks.length})`;
+            moreBtn.onclick = () => { moreBtn.remove(); appendChunk(); };
+            frag.appendChild(moreBtn);
+        }
+        container.appendChild(frag);
+    };
+
+    appendChunk();
 }

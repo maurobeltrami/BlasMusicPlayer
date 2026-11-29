@@ -1,0 +1,90 @@
+/* tv/tv-drive.css - Schermata Google Drive Android TV calibrata su 960x540dp */
+
+.tv-drive-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 9, 14, 0.94);
+    z-index: 320;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px;
+}
+
+.tv-drive-card {
+    width: min(920px, 95vw);
+    max-height: 92vh;
+    background: #14151d;
+    color: #f3f4f6;
+    border: 2.5px solid var(--accent-red, #1DB954);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 18px;
+    overflow: hidden;
+}
+
+.tv-drive-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.tv-code-box {
+    background: #0d0e14;
+    border: 1px solid #2c3144;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    word-break: break-all;
+}
+
+.tv-qr-wrap {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 8px;
+    width: 148px;
+    height: 148px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tv-pin-badge {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    text-align: center;
+    color: #2ed573;
+    background: #0d1d15;
+    border: 2px solid #2ed573;
+    border-radius: 10px;
+    padding: 4px 12px;
+}
+
+.tv-drive-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.tv-action-btn {
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    background: #232636;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.tv-action-btn.primary { background: var(--accent-red, #1DB954); color: #08140c; border-color: transparent; }
+.tv-action-btn.success { background: #2ed573; color: #09130d; border-color: transparent; }

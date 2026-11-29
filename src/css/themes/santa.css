@@ -1,0 +1,124 @@
+/* --- css/themes/santa.css --- */
+/* Tema Natalizio "Costume di Babbo Natale": velluto rosso, bordi in pelliccia bianca e cintura nera con fibbia d'oro */
+
+/* Sfondo rosso velluto profondo con spolverata leggera di neve statica (0 costo GPU su Android TV) */
+[data-theme="santa"] body,
+body[data-theme="santa"] {
+    background-color: #8F0D18 !important;
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.16) 1.5px, transparent 2.5px),
+        radial-gradient(circle at 84% 24%, rgba(255, 255, 255, 0.14) 2px, transparent 3px),
+        radial-gradient(circle at 38% 78%, rgba(255, 255, 255, 0.12) 1.5px, transparent 2.5px),
+        radial-gradient(circle at 72% 86%, rgba(255, 255, 255, 0.15) 2px, transparent 3px),
+        radial-gradient(ellipse at 50% 0%, #C41626 0%, #8F0D18 55%, #5C060E 100%) !important;
+    color: #FFFFFF !important;
+}
+
+/* Barra superiore: cintura nera di Babbo Natale con risvolto in pelliccia bianca soffice */
+[data-theme="santa"] > nav,
+body[data-theme="santa"] > nav {
+    background: linear-gradient(180deg, #1B1B1E 0%, #101012 100%) !important;
+    border-bottom: 4px solid #FFFFFF !important;
+    box-shadow: 0 3px 14px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Riquadri principali: velluto rosso scuro bordato di pelliccia bianca candida */
+[data-theme="santa"] .stencil-box,
+[data-theme="santa"] #libraryAside,
+[data-theme="santa"] #displayScreen,
+[data-theme="santa"] #view-home > section {
+    background: linear-gradient(180deg, #7A0A15 0%, #5F060F 100%) !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.92) !important;
+    border-radius: 14px !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 8px 22px rgba(45, 0, 6, 0.55) !important;
+}
+
+/* Sotto-pannelli e campi input in rosso rubino scuro con bordo neve morbido */
+[data-theme="santa"] .bg-box-bg,
+[data-theme="santa"] #librarySearchInput,
+[data-theme="santa"] #libraryModeTabs {
+    background-color: #55050D !important;
+    border-color: rgba(255, 255, 255, 0.55) !important;
+    color: #FFFFFF !important;
+}
+
+/* Righe libreria e coda: stacco pulito sul rosso con icone bianco neve e oro */
+[data-theme="santa"] #dirList > div,
+[data-theme="santa"] #playlist > li,
+[data-theme="santa"] #savedPlaylistsList > li {
+    background-color: rgba(255, 255, 255, 0.09) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    color: #FFFFFF !important;
+}
+
+[data-theme="santa"] #dirList > div:hover,
+[data-theme="santa"] #playlist > li.active {
+    background-color: #FFFFFF !important;
+    color: #7A0A15 !important;
+    font-weight: 800 !important;
+}
+
+/* Pulsanti d'accento (fibbia dorata) con testo scuro ultra-leggibile */
+[data-theme="santa"] .bg-theme-accent {
+    background: linear-gradient(180deg, #FFE07D 0%, #F5C542 55%, #D99B1E 100%) !important;
+    color: #2A0609 !important;
+    border: 2px solid #FFFFFF !important;
+    font-weight: 900 !important;
+}
+
+/* Barra di avanzamento: cintura nera di Babbo Natale con avanzamento dorato */
+[data-theme="santa"] #progressControl,
+[data-theme="santa"] #progressControlBottom {
+    background-color: #141417 !important;
+    border: 2px solid #FFFFFF !important;
+    border-radius: 999px !important;
+}
+
+[data-theme="santa"] #progressBar,
+[data-theme="santa"] #progressBarBottom {
+    background: linear-gradient(90deg, #FFE285 0%, #F5C542 100%) !important;
+}
+
+/* Contenitore Visualizer / Copertina con cornice bianca neve */
+[data-theme="santa"] #visualizerContainer {
+    background-color: #140508 !important;
+    border: 2.5px solid #FFFFFF !important;
+    border-radius: 12px !important;
+}
+
+[data-theme="santa"] #time-display {
+    background-color: #141417 !important;
+    color: #FFE07D !important;
+    border: 1.5px solid #FFFFFF !important;
+    border-radius: 999px !important;
+}
+
+/* Pulsante Play/Pausa centrale: fibbia d'oro brillante circondata da pelliccia bianca */
+[data-theme="santa"] #playPauseBtn,
+[data-theme="santa"] #playPauseBtnBottom {
+    background: linear-gradient(180deg, #FFE48A 0%, #F5C542 100%) !important;
+    color: #5C060E !important;
+    border: 3px solid #FFFFFF !important;
+    box-shadow: 0 0 18px rgba(245, 197, 66, 0.55) !important;
+}
+
+/* Focus Ring Android TV in tema Babbo Natale: bianco neve + bagliore oro caldo */
+body.tv-mode[data-theme="santa"] .tv-focused,
+body.tv-mode[data-theme="santa"] button:focus-visible,
+body.tv-mode[data-theme="santa"] [tabindex="0"]:focus-visible {
+    outline: 3px solid #FFFFFF !important;
+    box-shadow: 0 0 0 6px #F5C542, 0 8px 22px rgba(0, 0, 0, 0.72) !important;
+}
+
+body.tv-mode[data-theme="santa"] #dirList > div.tv-focused,
+body.tv-mode[data-theme="santa"] #playlist > li.tv-focused {
+    background-color: #FFFFFF !important;
+    color: #7A0A15 !important;
+}
+
+/* Pannelli laterali e overlay Drive coordinati in stile Babbo Natale */
+body[data-theme="santa"] .tv-side-panel,
+body[data-theme="santa"] .tv-drive-card {
+    background: #6B0812 !important;
+    border-color: #FFFFFF !important;
+}

@@ -75,8 +75,17 @@ fn serve_cover(request: tiny_http::Request, path_str: &str) {
 
 fn handle_request(request: tiny_http::Request) {
     let url = request.url().to_string();
+    if url.starts_with("/oauth/callback") {
+        crate::gdrive_auth::handle_oauth_callback(request);
+        return;
+    }
     if url.starts_with("/cover?path=") {
-        serve_cover(request, &percent_decode(&url["/cover?path=".len()..]));
+        let p = percent_decode(&url["/cover?path=".len()..]);
+        if crate::gdrive_nav::is_gdrive_path(&p) {
+            crate::gdrive_proxy::proxy_gdrive_media(request, &p, true);
+        } else {
+            serve_cover(request, &p);
+        }
         return;
     }
     if !url.starts_with("/audio?path=") {
@@ -85,6 +94,10 @@ fn handle_request(request: tiny_http::Request) {
     }
 
     let file_path = percent_decode(&url["/audio?path=".len()..]);
+    if crate::gdrive_nav::is_gdrive_path(&file_path) {
+        crate::gdrive_proxy::proxy_gdrive_media(request, &file_path, false);
+        return;
+    }
     let path = Path::new(&file_path);
     let Ok(mut file) = File::open(path) else {
         let _ = request.respond(Response::empty(404));

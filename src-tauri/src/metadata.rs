@@ -93,7 +93,7 @@ fn get_folder_artist(path: &Path) -> Option<String> {
         .filter(|s| !s.is_empty() && s != "Music" && s != "Download" && s != "Musica" && s != "0")
 }
 
-fn parse_artist_title(stem: &str) -> Option<(String, String)> {
+pub fn parse_artist_title(stem: &str) -> Option<(String, String)> {
     let cleaned = stem.trim_start_matches(|c: char| c.is_ascii_digit() || c == '.' || c == '-' || c == ' ');
     let parts: Vec<&str> = cleaned.split(" - ").collect();
     if parts.len() >= 2 {

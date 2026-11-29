@@ -1,9 +1,12 @@
-// events/playlistFolderBrowser.js - Esplorazione cartelle per selezione tracce playlist
+// events/playlistFolderBrowser.js - Esplorazione cartelle locali e Google Drive per composizione playlist
 import * as composer from './playlistComposer.js';
 import * as stateManager from '../core/stateManager.js';
+import { createGDriveShortcutBtn, getGDriveNavInfo, isGDrivePath } from './gdriveHelper.js';
+import { openGDriveModal } from './gdriveModal.js';
 
 let currentDirectory = "";
 let currentFolderTracks = [];
+let gdriveParentPath = null;
 
 export async function setupPlaylistFolderBrowser() {
     const dirUpBtn = document.getElementById('plDirUpBtn');
@@ -25,6 +28,7 @@ export async function setupPlaylistFolderBrowser() {
                 btn.onclick = () => navigate(s.path);
                 quickContainer.appendChild(btn);
             });
+            quickContainer.appendChild(createGDriveShortcutBtn(navigate, openGDriveModal));
         } catch (_) {}
     }
 
@@ -34,7 +38,14 @@ export async function setupPlaylistFolderBrowser() {
             if (!path) path = stateManager.getLastFolder() || (await window.__TAURI__.core.invoke('get_music_dir'));
             currentDirectory = path;
             stateManager.setLastFolder(path);
-            if (currentDirDisplay) { currentDirDisplay.textContent = path; currentDirDisplay.title = path; }
+            if (isGDrivePath(path)) {
+                const info = await getGDriveNavInfo(path);
+                gdriveParentPath = info.parent_path || null;
+                if (currentDirDisplay) { currentDirDisplay.textContent = info.breadcrumb; currentDirDisplay.title = info.breadcrumb; }
+            } else {
+                gdriveParentPath = null;
+                if (currentDirDisplay) { currentDirDisplay.textContent = path; currentDirDisplay.title = path; }
+            }
             if (!dirList) return;
             dirList.innerHTML = '<div class="p-3 text-center text-xs opacity-60 italic">Caricamento...</div>';
             const items = await window.__TAURI__.core.invoke('scan_directory', { dirPath: path });
@@ -92,6 +103,7 @@ export async function setupPlaylistFolderBrowser() {
     if (dirUpBtn) {
         dirUpBtn.onclick = () => {
             if (!currentDirectory) return;
+            if (isGDrivePath(currentDirectory)) { if (gdriveParentPath) navigate(gdriveParentPath); return; }
             if (currentDirectory.includes('/Android/data') || currentDirectory.includes('/Android/obb')) {
                 navigate('/storage/emulated/0');
                 return;

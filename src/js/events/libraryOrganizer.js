@@ -48,13 +48,15 @@ export function setupLibraryOrganizer(loadTrackCb, renderUICb, renderFolderCb) {
         if (btn) btn.onclick = () => setMode(btn.dataset.mode);
     });
 
+    let searchDebounce = null;
     if (searchInput) {
-        searchInput.oninput = async (e) => {
+        searchInput.oninput = (e) => {
             searchQuery = (e.target.value || '').trim().toLowerCase();
             selectedGroup = null;
             if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
             if (folderControls) folderControls.classList.toggle('hidden', currentMode !== 'folders' || searchQuery.length > 0);
-            await ensureAndRender(dirList, loadTrackCb, renderUICb);
+            if (searchDebounce) clearTimeout(searchDebounce);
+            searchDebounce = setTimeout(() => ensureAndRender(dirList, loadTrackCb, renderUICb), 150);
         };
     }
 

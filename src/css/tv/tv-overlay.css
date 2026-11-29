@@ -1,0 +1,80 @@
+/* tv/tv-overlay.css - Pannelli laterali stile TV Detox e Toast di conferma telecomando */
+
+/* Side Panel destro (sostituisce i <select> HTML nativi scomodi su Android TV WebView) */
+.tv-side-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.68);
+    z-index: 350;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.tv-side-panel {
+    width: min(440px, 85vw);
+    height: 100vh;
+    background: #151419;
+    color: #f4f4f6;
+    border-left: 3px solid var(--accent-red, #ff2a5f);
+    padding: 36px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.75);
+}
+
+.tv-side-title {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    margin: 0;
+}
+
+.tv-side-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 6px 4px;
+}
+
+.tv-side-row {
+    width: 100%;
+    min-height: 60px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    font-size: 19px;
+    font-weight: 700;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.tv-side-row.selected {
+    border-color: #2ed573;
+    background: rgba(46, 213, 115, 0.16);
+}
+
+/* Toast centrale inferiore per conferme telecomando (doppio Back, +10s, sync) */
+.tv-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 42px;
+    transform: translateX(-50%);
+    background: #14161f;
+    color: #ffffff;
+    border: 2px solid var(--accent-red, #ff2a5f);
+    border-radius: 999px;
+    padding: 12px 28px;
+    font-size: 19px;
+    font-weight: 800;
+    z-index: 500;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+    pointer-events: none;
+}

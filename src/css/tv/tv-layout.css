@@ -1,0 +1,147 @@
+/* tv/tv-layout.css - Layout 10-Foot UI (Dashboard 2A con Coda sempre visibile sotto il Player) */
+
+body.tv-mode {
+    overflow: hidden !important;
+    height: 100vh;
+    width: 100vw;
+    padding: 0;
+    user-select: none;
+}
+
+/* Barra superiore compatta e nitida con overscan safe area */
+body.tv-mode > nav {
+    padding: 6px 2.5vw !important;
+    margin-bottom: 0 !important;
+    min-height: 46px;
+    font-size: 14px !important;
+}
+
+body.tv-mode > nav button,
+body.tv-mode > nav select {
+    font-size: 13px !important;
+    padding: 5px 11px !important;
+    border-radius: 8px !important;
+}
+
+/* Contenitore principale bloccato nell'altezza utile TV */
+body.tv-mode > div {
+    padding: 6px 2.5vw 8px 2.5vw !important;
+    height: calc(100vh - 48px);
+    overflow: hidden;
+}
+
+/* Home: Griglia 2x2 (Col 1: Libreria intera altezza | Col 2: Player sopra + Coda sotto) */
+body.tv-mode #view-home {
+    height: 100%;
+    margin-bottom: 0 !important;
+    padding: 8px !important;
+    display: grid !important;
+    grid-template-columns: 48% 52%;
+    grid-template-rows: 57% 43%;
+    gap: 8px 12px !important;
+    overflow: hidden;
+}
+
+body.tv-mode #view-home > main {
+    display: contents !important;
+}
+
+body.tv-mode #view-home > header,
+body.tv-mode #libraryToggleBtn,
+body.tv-mode #browseFolderBtn,
+body.tv-mode #libraryContent > div:nth-child(4) {
+    display: none !important;
+}
+
+/* Colonna Sinistra (righe 1-2): Libreria sempre espansa con lista cartelle prioritaria */
+body.tv-mode #libraryAside {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    order: 1 !important;
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: 8px !important;
+}
+
+body.tv-mode #libraryContent {
+    display: flex !important;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    margin-top: 0 !important;
+    gap: 6px !important;
+}
+
+body.tv-mode #libraryContent > div:nth-child(3) {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 8px !important;
+    overflow: hidden;
+}
+
+body.tv-mode #quickDirsContainer {
+    gap: 5px !important;
+    margin-bottom: 5px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+}
+
+body.tv-mode #quickDirsContainer button {
+    font-size: 12px !important;
+    padding: 4px 8px !important;
+    min-height: 28px;
+    white-space: nowrap;
+}
+
+body.tv-mode #librarySearchInput {
+    min-height: 30px;
+    font-size: 13px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+}
+
+body.tv-mode #libraryModeTabs button {
+    min-height: 28px;
+    font-size: 12px !important;
+    padding: 4px 6px !important;
+}
+
+body.tv-mode #playCurrentFolderBtn,
+body.tv-mode #dirUpBtn {
+    min-height: 26px;
+    font-size: 12px !important;
+    padding: 3px 9px !important;
+}
+
+body.tv-mode #currentDirDisplay {
+    font-size: 12px !important;
+}
+
+/* Lista navigazione cartelle e brani: occupa tutto lo spazio verticale rimanente */
+body.tv-mode #dirList {
+    max-height: none !important;
+    flex: 1 1 0 !important;
+    min-height: 140px !important;
+    overflow-y: auto !important;
+    padding-right: 4px;
+}
+
+/* Ottimizzazione GPU TV: rimuove backdrop-blur costoso su TV con 1-2 GB di RAM */
+body.tv-mode .backdrop-blur-sm {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Viste secondarie (Equalizer e Playlist) scrollabili dentro la finestra TV */
+body.tv-mode #view-equalizer,
+body.tv-mode #view-playlists {
+    height: 100%;
+    overflow-y: auto;
+    margin-bottom: 0 !important;
+    padding-bottom: 92px !important;
+}

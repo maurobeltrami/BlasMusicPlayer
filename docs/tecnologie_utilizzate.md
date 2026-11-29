@@ -15,6 +15,7 @@ Il nucleo di **BlasMusicPlayer v1.0** adotta un'architettura ibrida ad altissime
 * **Audiotags Crate:** Libreria Rust ad alte prestazioni per il parsing binario a basso livello dei metadati audio (ID3v1, ID3v2, Vorbis Comments, FLAC metadata, cover art APIC).
 * **Base64 Crate:** Serializzazione delle copertine binarie in URI Base64 sicuri confinati in memoria RAM.
 * **Tauri Plugin Dialog:** Interazione nativa con i selettori di cartelle e file del sistema operativo.
+* **Google Drive API v3 + OAuth 2.0 PKCE (`reqwest`, `rustls`, `sha2`, `base64`, `getrandom`):** Integrazione cloud BYOK (*Bring Your Own Key*) multipiattaforma con autenticazione sicura RFC 7636, indicizzazione massiva paginata in cache locale (`gdrive_index.json`), schema URI virtuale `gdrive://` e reverse proxy locale Zero-RAM con supporto **`HTTP 206 Partial Content`** (`gdrive_proxy.rs`).
 
 ### 🌐 Frontend Modulare: HTML5, CSS3, Vanilla JS & Web Audio API
 * **Web Audio API:**
@@ -27,15 +28,18 @@ Il nucleo di **BlasMusicPlayer v1.0** adotta un'architettura ibrida ad altissime
 * **CSS Moderno & Design System Modulare:**
   * **Tema Modern Dark:** Ispirato a Spotify con tonalità `#121212` e accenti verdi `#1DB954`.
   * **Tema Punk:** Ispirato all'estetica acid/punk con pattern leopardato (`.leopard-bg`) incorporato e accenti al neon `#CCFF00` e `#FF00FF`.
+  * **Tema Babbo Natale (`santa.css`):** Palette festiva in velluto rosso profondo, bordi bianchi effetto pelliccia, barra superiore cintura nera e accenti oro fibbia (`#F5C542`) con neve statica a costo GPU zero per Android TV.
 * **Local-First Data Persistence & CRUD Playlist:**
   * Utilizzo di `window.localStorage` combinato alla persistenza su file atomico JSON (`state.rs`).
   * Compositore unificato `playlistComposer.js` con algoritmo di riordino swap $O(1)$, rinomina e deduplicazione.
   * Modale rapida `playlistModal.js` per aggiungere/rimuovere al volo brani della coda alle playlist con spunte istantanee.
   * Validazione asincrona non-distruttiva `trackValidator.js` con *Self-Healing* automatico dei brani rilocati e gestione pulita di `mediaDisplay.js`.
 
-### 📱 Sottosistema Mobile Android Nativo (Kotlin + Foreground Service)
+### 📱 Sottosistema Mobile & Android TV Nativo (Kotlin + Foreground Service + 10-Foot UI)
 * **AudioService.kt:** Servizio Foreground Android con `ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK` e notifica persistente in `NotificationChannel` dedicato. Impedisce il deep sleep (Doze Mode) della CPU a schermo spento.
 * **Wakelock & Webview Retention:** Acquisizione preventiva di `PowerManager.PARTIAL_WAKE_LOCK` e mantenimento attivo del motore WebKit tramite `webViewRef?.onResume()` in `MainActivity.kt`.
+* **Modalità Android TV Auto-Rilevata (`TvInputHelper.kt`, `src/js/tv/`, `src/css/tv/`):** Rilevamento automatico tramite `UiModeManager.UI_MODE_TYPE_TELEVISION`, `FEATURE_LEANBACK` e assenza di touchscreen; gestione nativa `dispatchKeyEvent` per telecomandi Wi-Fi/IR/gamepad (D-pad con debounce 85ms, tasti media, `CHANNEL_UP/DOWN`), `OnBackPressedCallback` gerarchico, motore di navigazione spaziale 2D (`tvSpatialNav.js`), side-panel in stile *TV Detox* e banner vettoriale Android TV (`tv_banner.xml`).
+* **Setup Google Drive TV via LAN + QR Code SVG (`tv_lan_setup.rs`, `tv_profile_io.rs`, `qrSvg.js`):** Server HTTP LAN effimero protetto da PIN a 4 cifre (`getrandom`), rilevamento IP locale via UDP socket senza traffico di rete, generatore QR Code ISO 18004 puro JS (Reed-Solomon su $\text{GF}(256)$), trasferimento profilo JSON da Mac/Smartphone e supporto opzionale a default locali gitignored in `build.rs`.
 * **Asset Mipmap Adaptive:** Generazione automatica di icone multi-risoluzione (`mipmap-mdpi` fino a `xxxhdpi`) per supporto nativo ad Android 8.0+.
 
 ---

@@ -2,10 +2,13 @@ package org.blasopen.musicplayer
 
 import android.Manifest
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
+import android.view.KeyEvent
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import androidx.core.app.ActivityCompat
@@ -14,12 +17,17 @@ import androidx.core.content.ContextCompat
 class MainActivity : TauriActivity() {
   private var webViewRef: WebView? = null
   private var wakeLock: PowerManager.WakeLock? = null
+  private lateinit var tvHelper: TvInputHelper
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    tvHelper = TvInputHelper(this)
+    tvHelper.applyTvWindowMode()
+    tvHelper.registerBackHandler { webViewRef }
+
     AudioService.start(this)
 
-    // Collega i comandi dai tasti al volante e Android Auto alla WebView
+    // Collega i comandi dai tasti al volante, Android Auto e telecomando TV alla WebView
     MediaSessionManager.onActionCallback = { action, arg ->
       dispatchMediaCommand(action, arg)
     }
@@ -45,6 +53,13 @@ class MainActivity : TauriActivity() {
     }
   }
 
+  override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+    if (::tvHelper.isInitialized && tvHelper.handleKeyEvent(event, ::dispatchMediaCommand, ::dispatchTvKey)) {
+      return true
+    }
+    return super.dispatchKeyEvent(event)
+  }
+
   override fun onPause() {
     super.onPause()
     webViewRef?.onResume()
@@ -66,6 +81,13 @@ class MainActivity : TauriActivity() {
     webViewRef?.post {
       val safeArg = arg?.replace("'", "\\'") ?: ""
       val js = "window.dispatchEvent(new CustomEvent('native-media-command', { detail: { action: '$action', arg: '$safeArg' } }));"
+      webViewRef?.evaluateJavascript(js, null)
+    }
+  }
+
+  private fun dispatchTvKey(key: String) {
+    webViewRef?.post {
+      val js = "window.dispatchEvent(new CustomEvent('tv-remote-key', { detail: { key: '$key' } }));"
       webViewRef?.evaluateJavascript(js, null)
     }
   }
@@ -98,6 +120,30 @@ class MainActivity : TauriActivity() {
     @JavascriptInterface
     fun updatePlaybackState(isPlaying: Boolean, positionMs: Long) {
       MediaSessionManager.updateState(isPlaying, positionMs)
+    }
+
+    @JavascriptInterface
+    fun openExternalUrl(url: String) {
+      runOnUiThread {
+        try {
+          val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+          intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+          startActivity(intent)
+        } catch (_: Exception) {}
+      }
+    }
+
+    @JavascriptInterface
+    fun isTvMode(): Boolean = ::tvHelper.isInitialized && tvHelper.isTv
+
+    @JavascriptInterface
+    fun setTextInputFocused(focused: Boolean) {
+      if (::tvHelper.isInitialized) tvHelper.textInputFocused = focused
+    }
+
+    @JavascriptInterface
+    fun exitApp() {
+      runOnUiThread { finish() }
     }
   }
 }

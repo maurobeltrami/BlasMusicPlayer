@@ -13,7 +13,8 @@ export const DEFAULT_THEME = 'dark';
 export const AVAILABLE_THEMES = [
     { id: 'dark', name: 'Scuro (Spotify Style)', description: 'Stile moderno scuro pulito ad alto contrasto' },
     { id: 'light', name: 'Chiaro', description: 'Stile moderno chiaro elegante' },
-    { id: 'punk', name: 'PUNK (Acid / Street)', description: 'Stile anarchico con collage, leopard e graffiti' }
+    { id: 'punk', name: 'PUNK (Acid / Street)', description: 'Stile anarchico con collage, leopard e graffiti' },
+    { id: 'santa', name: '🎅 Babbo Natale', description: 'Costume di Babbo Natale: rosso velluto, pelliccia bianca e oro' }
 ];
 
 export function initTheme() {

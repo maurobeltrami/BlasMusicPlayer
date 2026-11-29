@@ -19,6 +19,7 @@ Combina la velocità e la sicurezza di un backend nativo in **Rust** (su archite
 * **Regola Zero-Terminal:** Nessun interprete esterno da installare o comando da digitare. Si avvia istantaneamente con un doppio clic su `BlasMusicPlayer.app` o tramite lo script `./blasmusicplayer`.
 * **🎨 Nuova Icona Ufficiale Punk Stencil:** Monogramma musicale verde acido su fondo nero con finitura stencil, ottimizzato per macOS Dock (`.icns`), Windows (`.ico`) e mobile Android (`mipmap` adaptive).
 * **Navigazione Cartelle & Play Sottocartelle:** Esplora la tua musica locale liberamente. Ogni cartella o sottocartella include un pulsante Play rapido per ascoltarne direttamente l'intero contenuto.
+* **☁️ Streaming Google Drive (BYOK & Zero-RAM):** Collega la tua cartella `Music` su Google Drive tramite OAuth 2.0 + PKCE con credenziali personali salvate solo in locale (sicuro per GitHub). Indice istantaneo per 3.000+ brani e streaming HTTP 206 compatibile con Equalizzatore, Visualizer 60 FPS e Android.
 * **📑 Sistema Playlist con CRUD Completo & Modale Rapida:** Creazione e modifica fluida direttamente nel compositore unificato (riordino ▲▼, rinomina, rimozione). Aggiunta o rimozione istantanea di brani da qualsiasi playlist con un solo click sul tasto `+` direttamente dalla coda in riproduzione nella Home.
 * **Memoria di Stato Automatica:** L'applicazione ricorda sempre l'ultima cartella esplorata, riaprendola immediatamente all'avvio.
 * **Metadati e Copertine Native:** Analisi binaria ad alte prestazioni con la crate Rust `lofty`: visualizzazione in tempo reale di Artista, Titolo e Cover Art originale embedded.
@@ -108,7 +109,11 @@ BlasMusicPlayer rispetta i principi di etica, privacy, modularità (limite tassa
   * [05. Modernizzazione UI e Temi Grafici](docs/05_modernizzazione_ui_e_temi_grafici.md)
   * [06. Architettura Moderna: Tauri 2.0 e IPC](docs/06_architettura_tauri_e_ipc.md)
   * [07. Gestione Metadati, Copertine e Playlist](docs/07_gestione_metadati_e_playlist_persistenti.md)
+  * [08. Analisi Prestazioni e Ottimizzazione Backend](docs/08_analisi_prestazioni_e_ottimizzazione_backend.md)
+  * [09. Validazione Tracce e Self-Healing Playlist](docs/09_validazione_tracce_e_self_healing_playlist.md)
+  * [10. Integrazione Google Drive, OAuth 2.0 PKCE e Streaming Zero-RAM](docs/10_integrazione_google_drive_oauth_streaming.md)
   * [Manuale Utente Ufficiale](docs/manuali/manuale_utente.md)
+  * [Guida Collegamento Google Drive (BYOK)](docs/manuali/guida_google_drive.md)
   * [Guida Aggiornamento e Compilazione Android](docs/manuali/guida_aggiornamento_android.md)
   * [Guida Icone Ufficiali e Logo](docs/manuali/guida_icone_e_logo.md)
   * [Censimento Tecnologie Utilizzate](docs/tecnologie_utilizzate.md)

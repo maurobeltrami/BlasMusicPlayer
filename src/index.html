@@ -30,13 +30,21 @@
             <button class="nav-btn opacity-75 hover:opacity-100 hover:text-theme-accent py-1 px-1.5 transition-transform active:scale-95" data-target="view-playlists">PLAYLIST</button>
             <button class="nav-btn opacity-75 hover:opacity-100 hover:text-theme-accent py-1 px-1.5 transition-transform active:scale-95" data-target="view-equalizer">EQUALIZER</button>
         </div>
-        <!-- Selettore Tema pulito e compatto -->
-        <div class="flex items-center gap-1.5 font-primary text-xs bg-box-bg px-2 py-1 border border-box-border rounded shrink-0">
-            <select id="themeSelector" class="bg-transparent text-theme-text font-bold outline-none cursor-pointer uppercase py-0.5 text-xs">
-                <option value="dark">Scuro</option>
-                <option value="light">Chiaro</option>
-                <option value="punk">PUNK</option>
-            </select>
+        <!-- Tasto Google Drive + Selettore Tema pulito e compatto -->
+        <div class="flex items-center gap-2 shrink-0">
+            <button id="openGDriveModalBtn" type="button" title="Collega o gestisci Google Drive" class="flex items-center gap-1.5 font-primary text-xs bg-box-bg hover:bg-theme-accent hover:text-white text-theme-text px-2.5 py-1.5 border border-box-border rounded font-bold transition-all active:scale-95 shrink-0 touch-manipulation">
+                <i class="fab fa-google-drive text-acid-green"></i>
+                <span class="hidden sm:inline">Drive</span>
+                <span id="gdriveNavDot" class="w-2 h-2 rounded-full bg-gray-500"></span>
+            </button>
+            <div class="flex items-center gap-1.5 font-primary text-xs bg-box-bg px-2 py-1 border border-box-border rounded shrink-0">
+                <select id="themeSelector" class="bg-transparent text-theme-text font-bold outline-none cursor-pointer uppercase py-0.5 text-xs">
+                    <option value="dark">Scuro</option>
+                    <option value="light">Chiaro</option>
+                    <option value="punk">PUNK</option>
+                    <option value="santa">🎅 Natale</option>
+                </select>
+            </div>
         </div>
     </nav>
 
@@ -390,6 +398,91 @@
                     Fatto
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- Modale Configurazione & Collegamento Google Drive (BYOK Locale) -->
+    <div id="gdriveModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[210] hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-theme-bg border-2 sm:border-4 border-theme-accent p-4 sm:p-5 rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl relative">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b-2 border-box-border">
+                <div class="min-w-0 pr-2">
+                    <h3 class="font-black text-sm sm:text-base uppercase text-theme-text flex items-center gap-2 truncate">
+                        <i class="fab fa-google-drive text-acid-green shrink-0"></i> Google Drive Musica
+                    </h3>
+                    <p class="text-[11px] text-theme-muted mt-0.5">Credenziali salvate solo su questo dispositivo (mai su GitHub).</p>
+                </div>
+                <button id="closeGDriveModalBtn" type="button" class="text-theme-muted hover:text-red-500 p-1 text-sm font-bold transition-colors shrink-0" title="Chiudi">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div id="gdriveStatusBox" class="p-2.5 mb-3 rounded border border-box-border bg-box-bg text-xs font-semibold text-theme-text">
+                Stato: Non collegato
+            </div>
+
+            <!-- Interruttore Risparmio Dati Mobili (salta FLAC/WAV e file > 20 MB) -->
+            <label for="gdriveDataSaverToggle" class="flex items-center justify-between gap-3 p-2.5 mb-3 rounded border border-box-border bg-box-bg cursor-pointer select-none touch-manipulation">
+                <div class="min-w-0">
+                    <div class="text-xs font-bold text-theme-text flex items-center gap-1.5">
+                        <i class="fas fa-signal text-acid-green text-[11px]"></i> Risparmio Dati Mobili
+                    </div>
+                    <p id="gdriveDataSaverHint" class="text-[11px] text-theme-muted mt-0.5">Salta file pesanti (&gt; 20 MB o FLAC/WAV)</p>
+                </div>
+                <input id="gdriveDataSaverToggle" type="checkbox" class="w-4 h-4 accent-green-500 cursor-pointer shrink-0">
+            </label>
+
+            <div class="space-y-2.5 text-xs">
+                <div>
+                    <label for="gdriveClientId" class="block font-bold uppercase text-[11px] mb-1 text-theme-text">Google OAuth Client ID</label>
+                    <input id="gdriveClientId" type="text" placeholder="123456789-xxx.apps.googleusercontent.com" class="w-full p-2 rounded bg-box-bg border border-box-border text-theme-text font-mono text-[11px] outline-none focus:border-theme-accent">
+                </div>
+                <div>
+                    <label for="gdriveClientSecret" class="block font-bold uppercase text-[11px] mb-1 text-theme-text">Client Secret (App Desktop Google)</label>
+                    <input id="gdriveClientSecret" type="password" placeholder="GOCSPX-..." class="w-full p-2 rounded bg-box-bg border border-box-border text-theme-text font-mono text-[11px] outline-none focus:border-theme-accent">
+                </div>
+                <div>
+                    <label for="gdriveFolderQuery" class="block font-bold uppercase text-[11px] mb-1 text-theme-text">Cartella Musica (nome o link Google Drive)</label>
+                    <input id="gdriveFolderQuery" type="text" value="Music" placeholder="Music oppure link https://drive.google.com/drive/folders/..." class="w-full p-2 rounded bg-box-bg border border-box-border text-theme-text text-xs outline-none focus:border-theme-accent">
+                </div>
+            </div>
+
+            <div id="gdriveFeedback" class="hidden mt-3 p-2 rounded text-xs font-semibold border"></div>
+
+            <div id="gdriveFallbackLinkBox" class="hidden mt-2 p-2 rounded bg-box-bg border border-box-border text-[11px]">
+                <p class="text-theme-muted mb-1">Se il browser non si e' aperto in automatico:</p>
+                <div class="flex items-center gap-2">
+                    <a id="gdriveAuthAnchor" href="#" target="_blank" rel="noopener" class="text-theme-accent underline font-bold truncate flex-1">Apri login Google</a>
+                    <button id="gdriveCopyUrlBtn" type="button" class="px-2 py-1 bg-theme-bg border border-box-border rounded font-bold hover:bg-theme-accent hover:text-white shrink-0">Copia</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mt-4">
+                <button id="gdriveLoginBtn" type="button" class="col-span-2 bg-theme-accent text-white font-bold text-xs uppercase py-2.5 px-3 rounded shadow hover:opacity-90 active:scale-98 transition-all flex items-center justify-center gap-2">
+                    <i class="fas fa-sign-in-alt"></i> Salva e Accedi con Google
+                </button>
+                <button id="gdriveSyncBtn" type="button" class="hidden bg-box-bg border border-box-border hover:bg-theme-accent hover:text-white text-theme-text font-bold text-xs uppercase py-2 px-2.5 rounded transition-all flex items-center justify-center gap-1.5">
+                    <i class="fas fa-sync-alt"></i> Sincronizza
+                </button>
+                <button id="gdriveOpenLibBtn" type="button" class="hidden bg-acid-green text-black font-black text-xs uppercase py-2 px-2.5 rounded shadow hover:opacity-90 transition-all flex items-center justify-center gap-1.5">
+                    <i class="fas fa-folder-open"></i> Apri Musica
+                </button>
+                <button id="gdriveDisconnectBtn" type="button" class="hidden col-span-2 text-red-400 hover:text-red-500 font-bold text-[11px] uppercase py-1.5 transition-colors">
+                    <i class="fas fa-unlink mr-1"></i> Scollega account Google Drive
+                </button>
+            </div>
+
+            <details class="mt-4 pt-3 border-t border-box-border text-[11px] text-theme-muted">
+                <summary class="cursor-pointer font-bold text-theme-text hover:text-theme-accent select-none">
+                    <i class="fas fa-question-circle mr-1"></i> Come creare il tuo Client ID gratuito (5 min)
+                </summary>
+                <ol class="list-decimal list-inside space-y-1 mt-2 leading-relaxed">
+                    <li>Apri <strong>console.cloud.google.com</strong> e crea un progetto gratuito (es. <em>BlasMusic</em>).</li>
+                    <li>Vai su <strong>API e servizi &rarr; Libreria</strong> e abilita <strong>Google Drive API</strong>.</li>
+                    <li>In <strong>Schermata consenso OAuth</strong> scegli <em>Esterno</em>, aggiungi la tua email tra gli <strong>Utenti di test</strong> e lo scope <code>drive.readonly</code>.</li>
+                    <li>In <strong>Credenziali &rarr; Crea credenziali &rarr; ID client OAuth</strong> scegli tipo <strong>App desktop</strong>.</li>
+                    <li>Copia qui <strong>Client ID</strong> e <strong>Client Secret</strong> e clicca <em>Salva e Accedi</em>.</li>
+                </ol>
+            </details>
         </div>
     </div>
 

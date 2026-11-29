@@ -65,8 +65,17 @@ pub fn resolve_tracks_with_roots(
     let mut outputs = Vec::with_capacity(tracks.len());
     let mut missing_indices = Vec::new();
 
-    // Fase 1: controllo immediato sui path salvati senza scansionare cartelle
+    // Fase 1: controllo immediato sui path locali e sui brani virtuali Google Drive
     for (idx, tr) in tracks.iter().enumerate() {
+        if crate::gdrive_nav::is_gdrive_path(&tr.path) {
+            outputs.push(TrackResolveOutput {
+                exists: crate::gdrive_nav::file_exists_in_index(&tr.path),
+                resolved_path: tr.path.clone(),
+                resolved_cover: tr.cover.clone(),
+                relocated: false,
+            });
+            continue;
+        }
         if !tr.path.is_empty() && Path::new(&tr.path).is_file() {
             outputs.push(TrackResolveOutput {
                 exists: true,

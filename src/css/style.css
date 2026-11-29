@@ -2,8 +2,14 @@
 @import url('variables.css');
 @import url('themes/punk.css');
 @import url('themes/modern.css');
+@import url('themes/santa.css');
 @import url('components/player.css');
 @import url('components/playlist.css');
+@import url('tv/tv-layout.css');
+@import url('tv/tv-player.css');
+@import url('tv/tv-focus.css');
+@import url('tv/tv-overlay.css');
+@import url('tv/tv-drive.css');
 
 /* Prevenzione overflow orizzontale e gesture di zoom indesiderate */
 *, *::before, *::after {

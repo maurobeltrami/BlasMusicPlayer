@@ -81,8 +81,9 @@ export async function loadTrack(audioPlayer, index, autoPlay, renderUICallback) 
     if (!cachedBaseOrigin) await initStreamBase();
 
     const mediaUrl = resolveMediaUrl(track.path);
-    if (audioPlayer.src !== mediaUrl) {
+    if (audioPlayer.src !== mediaUrl || audioPlayer.error) {
         audioPlayer.src = mediaUrl;
+        audioPlayer.load();
     }
 
     const coverSrc = resolveCoverUrl(track.cover, track.path);

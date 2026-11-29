@@ -73,6 +73,30 @@
     --leopard-pattern: url('/img/leopard_bg.png');
 }
 
+/* OVERRIDE: TEMA BABBO NATALE (COSTUME ROSSO VELLUTO, PELLICCIA BIANCA E FIBBIA ORO) */
+[data-theme="santa"] {
+    --acid-green: #F5C542;
+    --acid-pink: #FFFFFF;
+    --acid-blue: #FFE8A3;
+
+    --font-primary: 'Inter', sans-serif;
+    --font-title: 'Inter', sans-serif;
+
+    --bg-main: #8F0D18;
+    --text-main: #FFFFFF;
+    --text-muted: #FFE6E8;
+    --accent-red: #F5C542;
+
+    --box-bg: #6B0812;
+    --box-text: #FFFFFF;
+    --box-text-muted: #FFD2D6;
+    --box-border-width: 2.5px;
+    --box-border-color: rgba(255, 255, 255, 0.92);
+    --box-radius: 14px;
+    --shadow-color: rgba(40, 0, 5, 0.55);
+    --leopard-shadow: transparent;
+}
+
 /* Safe Area e margini mobile */
 :root {
     --sat: env(safe-area-inset-top, 0px);

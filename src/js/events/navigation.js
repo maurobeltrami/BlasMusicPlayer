@@ -1,7 +1,9 @@
-// events/navigation.js - Navigazione cartelle nativa e riproduzione sottocartelle
+// events/navigation.js - Navigazione cartelle nativa e virtuale Google Drive con riproduzione sottocartelle
 import * as pl from '../data/playlist.js';
 import * as stateManager from '../core/stateManager.js';
 import * as libOrg from './libraryOrganizer.js';
+import { createGDriveShortcutBtn, getGDriveNavInfo, isGDrivePath } from './gdriveHelper.js';
+import { openGDriveModal } from './gdriveModal.js';
 
 export let currentDirectory = "";
 
@@ -12,6 +14,7 @@ export async function setupNavigation(loadTrackCallback, renderUICallback) {
     const playCurrentFolderBtn = document.getElementById('playCurrentFolderBtn');
     const browseFolderBtn = document.getElementById('browseFolderBtn');
     const quickContainer = document.getElementById('quickDirsContainer');
+    let gdriveParentPath = null;
 
     async function loadShortcuts() {
         if (!quickContainer || !window.__TAURI__?.core) return;
@@ -25,6 +28,7 @@ export async function setupNavigation(loadTrackCallback, renderUICallback) {
                 btn.onclick = () => navigate(s.path);
                 quickContainer.appendChild(btn);
             });
+            quickContainer.appendChild(createGDriveShortcutBtn(navigate, openGDriveModal));
         } catch (_) {}
     }
 
@@ -41,9 +45,7 @@ export async function setupNavigation(loadTrackCallback, renderUICallback) {
                 renderUICallback();
                 if (!pl.isPlaying) loadTrackCallback(start, true);
             } else {
-                pl.setPlaylists(tracks);
-                renderUICallback();
-                loadTrackCallback(0, true);
+                pl.setPlaylists(tracks); renderUICallback(); loadTrackCallback(0, true);
             }
         } catch (err) { console.error("Errore riproduzione cartella:", err); }
     }
@@ -55,23 +57,25 @@ export async function setupNavigation(loadTrackCallback, renderUICallback) {
             currentDirectory = path;
             stateManager.setLastFolder(path);
             libOrg.clearRecursiveCache();
-            if (currentDirDisplay) { currentDirDisplay.textContent = path; currentDirDisplay.title = path; }
+            if (isGDrivePath(path)) {
+                const info = await getGDriveNavInfo(path);
+                gdriveParentPath = info.parent_path || null;
+                if (currentDirDisplay) { currentDirDisplay.textContent = info.breadcrumb; currentDirDisplay.title = info.breadcrumb; }
+            } else {
+                gdriveParentPath = null;
+                if (currentDirDisplay) { currentDirDisplay.textContent = path; currentDirDisplay.title = path; }
+            }
             const items = await window.__TAURI__.core.invoke('scan_directory', { dirPath: path });
             if (!dirList) return;
 
             const folderTracks = items.filter(it => !it.is_dir).map(it => ({
-                title: it.title || it.name.replace(/\.[^/.]+$/, ""),
-                path: it.path,
-                artist: (it.artist && it.artist !== "Locale") ? it.artist : "",
-                album: it.album || "",
-                cover: it.cover
+                title: it.title || it.name.replace(/\.[^/.]+$/, ""), path: it.path,
+                artist: (it.artist && it.artist !== "Locale") ? it.artist : "", album: it.album || "", cover: it.cover
             }));
-
             libOrg.updateLibraryTracks(folderTracks);
             if (libOrg.getLibraryMode() !== 'folders') return;
 
             dirList.innerHTML = items.length === 0 ? '<div class="p-3 text-center text-xs opacity-70 font-semibold italic">Nessun file audio o cartella trovato</div>' : '';
-
             items.forEach(item => {
                 const row = document.createElement('div');
                 row.className = 'group flex items-center justify-between gap-1.5 p-2 hover:bg-theme-accent hover:text-white rounded text-xs sm:text-sm font-semibold transition-colors cursor-pointer touch-manipulation';
@@ -86,29 +90,23 @@ export async function setupNavigation(loadTrackCallback, renderUICallback) {
                     actions.innerHTML = `<button class="p-1.5 px-2 text-white bg-black/40 hover:bg-black/80 rounded play-sub-btn" title="Riproduci"><i class="fas fa-play text-xs pointer-events-none"></i></button><button class="p-1.5 px-2 text-white bg-black/40 hover:bg-black/80 rounded add-sub-btn" title="Aggiungi"><i class="fas fa-plus text-xs pointer-events-none"></i></button>`;
                     actions.querySelector('.play-sub-btn').onclick = (e) => { e.stopPropagation(); playFolderTracks(item.path, false); };
                     actions.querySelector('.add-sub-btn').onclick = (e) => { e.stopPropagation(); playFolderTracks(item.path, true); };
-                    row.appendChild(left);
-                    row.appendChild(actions);
+                    row.append(left, actions);
                 } else {
                     const trackTitle = item.title || item.name.replace(/\.[^/.]+$/, "");
                     const trackArtist = (item.artist && item.artist !== "Locale") ? item.artist : "";
                     const artistBadge = trackArtist ? `<span class="opacity-60 text-xs font-normal ml-1">(${trackArtist})</span>` : '';
                     left.innerHTML = `<i class="fas fa-music text-acid-pink group-hover:text-white text-sm"></i> <span class="truncate" title="${trackTitle}">${trackTitle}</span> ${artistBadge}`;
                     const track = { title: trackTitle, path: item.path, artist: trackArtist, album: item.album, cover: item.cover };
-                    
                     row.onclick = () => {
                         const startIdx = folderTracks.findIndex(t => t.path === track.path);
-                        pl.setPlaylists(folderTracks);
-                        renderUICallback();
-                        loadTrackCallback(startIdx >= 0 ? startIdx : 0, true);
+                        pl.setPlaylists(folderTracks); renderUICallback(); loadTrackCallback(startIdx >= 0 ? startIdx : 0, true);
                     };
-
                     const addBtn = document.createElement('button');
                     addBtn.className = 'p-1.5 px-2.5 text-white bg-black/40 hover:bg-black/80 rounded shrink-0';
                     addBtn.title = 'Aggiungi alla coda';
                     addBtn.innerHTML = '<i class="fas fa-plus text-xs pointer-events-none"></i>';
                     addBtn.onclick = (e) => { e.stopPropagation(); pl.currentPlaylist.push(track); renderUICallback(); };
-                    row.appendChild(left);
-                    row.appendChild(addBtn);
+                    row.append(left, addBtn);
                 }
                 dirList.appendChild(row);
             });
@@ -118,13 +116,13 @@ export async function setupNavigation(loadTrackCallback, renderUICallback) {
     if (dirUpBtn) {
         dirUpBtn.onclick = () => {
             if (!currentDirectory || currentDirectory === '/storage/emulated/0') return;
+            if (isGDrivePath(currentDirectory)) { if (gdriveParentPath) navigate(gdriveParentPath); return; }
             if (currentDirectory.includes('/Android/data') || currentDirectory.includes('/Android/obb')) { navigate('/storage/emulated/0'); return; }
             const parts = currentDirectory.split(/[\/\\]/).filter(Boolean);
             if (parts.length > 0) { parts.pop(); navigate((currentDirectory.startsWith('/') ? '/' : '') + parts.join('/') || '/'); }
         };
     }
     if (playCurrentFolderBtn) playCurrentFolderBtn.onclick = () => playFolderTracks(currentDirectory, false);
-
     if (browseFolderBtn) {
         browseFolderBtn.onclick = async () => {
             if (!window.__TAURI__?.core) return;
@@ -134,8 +132,7 @@ export async function setupNavigation(loadTrackCallback, renderUICallback) {
                     await navigate(res.folder_path);
                     if (res.tracks?.length > 0) {
                         pl.setPlaylists(res.tracks.map(t => ({ ...t, artist: (t.artist && t.artist !== "Locale") ? t.artist : "" })));
-                        renderUICallback();
-                        loadTrackCallback(0, true);
+                        renderUICallback(); loadTrackCallback(0, true);
                     }
                 }
             } catch (err) { console.error("Errore selezione cartella:", err); }
@@ -143,6 +140,8 @@ export async function setupNavigation(loadTrackCallback, renderUICallback) {
     }
 
     libOrg.setupLibraryOrganizer(loadTrackCallback, renderUICallback, () => navigate(currentDirectory));
+    window.addEventListener('gdrive-updated', () => { if (isGDrivePath(currentDirectory)) navigate(currentDirectory); });
     await loadShortcuts();
     await navigate('');
+    return { navigate };
 }

@@ -61,11 +61,15 @@ export function setupPlaybackControls(audioPlayer, loadTrackCallback, renderUICa
         } catch (_) {}
     }
 
-    // Ricezione comandi fisici al volante e da display Android Auto
+    // Ricezione comandi fisici al volante, display Android Auto e telecomando TV
     window.addEventListener('native-media-command', (e) => {
         const { action, arg } = e.detail || {};
-        if (action === 'play' && audioPlayer.paused) handlePlayPause();
+        if (action === 'toggle') handlePlayPause();
+        else if (action === 'play' && audioPlayer.paused) handlePlayPause();
         else if (action === 'pause' && !audioPlayer.paused) handlePlayPause();
+        else if (action === 'stop') { audioPlayer.pause(); audioPlayer.currentTime = 0; syncState(false); }
+        else if (action === 'ff' && audioPlayer.duration) audioPlayer.currentTime = Math.min(audioPlayer.duration, audioPlayer.currentTime + 10);
+        else if (action === 'rw' && audioPlayer.duration) audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - 10);
         else if (action === 'next') goNext();
         else if (action === 'prev') goPrev();
         else if (action === 'seek' && arg) audioPlayer.currentTime = parseFloat(arg) / 1000;

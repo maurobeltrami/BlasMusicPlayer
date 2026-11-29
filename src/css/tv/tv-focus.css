@@ -1,0 +1,88 @@
+/* tv/tv-focus.css - Focus Ring ad alto contrasto, leggibilità bottoni e Focus Lift TV */
+
+/* Elemento focalizzato: bordo bianco nitido + bagliore accento + sollevamento 160ms GPU */
+body.tv-mode .tv-focused,
+body.tv-mode button:focus-visible,
+body.tv-mode input:focus-visible,
+body.tv-mode select:focus-visible,
+body.tv-mode [tabindex="0"]:focus-visible {
+    outline: 3px solid #ffffff !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 5px var(--accent-red, #ff2a5f), 0 8px 20px rgba(0, 0, 0, 0.72) !important;
+    transform: scale(1.03);
+    transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 150ms ease !important;
+    position: relative;
+    z-index: 25 !important;
+}
+
+/* Alto contrasto sui bottoni con sfondo verde Modern Dark (evita bianco bruciato su TV) */
+:root:not([data-theme="punk"]) body.tv-mode .bg-theme-accent {
+    color: #08140c !important;
+    font-weight: 900 !important;
+}
+
+/* Focus su righe di lista: fondo ben staccato e testo ad alto contrasto */
+body.tv-mode #dirList > div.tv-focused,
+body.tv-mode #playlist > li.tv-focused,
+body.tv-mode #savedPlaylistsList > li.tv-focused,
+body.tv-mode #plDirList > div.tv-focused,
+body.tv-mode .tv-side-row.tv-focused {
+    transform: scale(1.015);
+    background-color: var(--accent-red, #ff2a5f) !important;
+    color: #08140c !important;
+}
+
+:root[data-theme="punk"] body.tv-mode #dirList > div.tv-focused,
+:root[data-theme="punk"] body.tv-mode #playlist > li.tv-focused {
+    color: #ffffff !important;
+}
+
+/* Righe libreria e coda dimensionate per mostrare 5-7 elementi leggibili da 3 metri */
+body.tv-mode #dirList > div,
+body.tv-mode #plDirList > div {
+    min-height: 38px;
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+    border-radius: 8px !important;
+    margin-bottom: 4px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+body.tv-mode #playlist > li,
+body.tv-mode #savedPlaylistsList > li {
+    min-height: 36px;
+    padding: 5px 10px !important;
+    font-size: 13.5px !important;
+    border-radius: 8px !important;
+    margin-bottom: 4px !important;
+}
+
+/* Stato regolazione attiva su seekbar / slider EQ (OK -> Frecce -> OK/Back) */
+body.tv-mode .tv-adjusting {
+    outline: 3px solid #2ed573 !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 6px rgba(46, 213, 115, 0.45), 0 10px 24px rgba(0, 0, 0, 0.8) !important;
+    transform: scale(1.04) !important;
+}
+
+/* Pulsanti TV rapidi in navbar (Coda / Divano) */
+.tv-pill-btn {
+    background: var(--box-bg);
+    color: var(--text-main);
+    border: 1.5px solid var(--box-border-color);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tv-pill-btn.active {
+    background: var(--accent-red);
+    color: #08140c;
+    border-color: #ffffff;
+}

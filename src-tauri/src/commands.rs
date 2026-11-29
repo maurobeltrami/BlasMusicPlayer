@@ -64,9 +64,10 @@ pub fn get_cover_url(path: String) -> String {
     if p > 0 { format!("http://127.0.0.1:{}/cover?path={}", p, path) } else { path }
 }
 
-/// Scansiona una cartella e restituisce la lista di file audio e sottocartelle.
+/// Scansiona una cartella locale o virtuale Google Drive restituendo file audio e sottocartelle.
 #[tauri::command]
 pub fn scan_directory(dir_path: String) -> Vec<FileItemDto> {
+    if crate::gdrive_nav::is_gdrive_path(&dir_path) { return crate::gdrive_nav::scan_gdrive_directory(&dir_path); }
     let mut items = Vec::new();
     let path = Path::new(&dir_path);
     let cover = metadata::find_cover_art(path);
@@ -90,9 +91,10 @@ pub fn scan_directory(dir_path: String) -> Vec<FileItemDto> {
     items
 }
 
-/// Scansione ricorsiva di una cartella e di tutte le relative sottocartelle.
+/// Scansione ricorsiva di una cartella locale o virtuale Google Drive e relative sottocartelle.
 #[tauri::command]
 pub fn scan_folder_recursive(dir_path: String) -> Vec<TrackDto> {
+    if crate::gdrive_nav::is_gdrive_path(&dir_path) { return crate::gdrive_nav::scan_gdrive_recursive(&dir_path); }
     let mut tracks = Vec::new();
     fn visit(dir: &Path, tracks: &mut Vec<TrackDto>) {
         let dir_cover = metadata::find_cover_art(dir);
