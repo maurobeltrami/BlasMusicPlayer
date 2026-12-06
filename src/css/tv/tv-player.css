@@ -116,3 +116,23 @@ body.tv-mode.tv-couch-mode > div { height: 100vh !important; padding: 2.5vh 4vw 
 body.tv-mode.tv-couch-mode #view-home { grid-template-columns: 1fr !important; grid-template-rows: 1fr !important; }
 body.tv-mode.tv-couch-mode #view-home > main > section { grid-column: 1; grid-row: 1; }
 body.tv-mode.tv-couch-mode #currentTrack { font-size: 28px !important; }
+
+/* Vista Playlist su Android TV: porta subito in cima le Playlist Salvate & Cloud (1 click col telecomando) */
+body.tv-mode #view-playlists { display: flex; flex-direction: column; }
+body.tv-mode #view-playlists > header { order: 1; margin-bottom: 10px !important; padding-bottom: 8px !important; }
+body.tv-mode #view-playlists > div:last-child { order: 2; margin-bottom: 14px; }
+body.tv-mode #view-playlists > div:nth-child(2) { order: 3; }
+
+/* Selettore rapido Playlist in cima alla colonna sinistra (1 solo click Giù da HOME -> apre Side Panel con OK) */
+body.tv-mode #libraryContent > div:nth-child(4) {
+    order: -1 !important;
+    padding: 5px 8px !important;
+    flex-shrink: 0;
+}
+body.tv-mode #libraryContent > div:nth-child(4) > div:first-child { display: none !important; }
+body.tv-mode #savedPlaylistSelector,
+body.tv-mode #loadSelectedPlaylistBtn {
+    min-height: 30px !important;
+    padding: 4px 10px !important;
+    font-size: 13px !important;
+}

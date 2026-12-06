@@ -97,10 +97,20 @@ pub fn gdrive_start_login() -> Result<GDriveLoginResp, String> {
 /// Esegue la sincronizzazione massiva della cartella musicale su thread dedicato (non blocca la UI)
 #[tauri::command]
 pub async fn gdrive_sync_library() -> Result<GDriveStatusDto, String> {
-    tokio::task::spawn_blocking(sync_drive_library)
+    tokio::task::spawn_blocking(|| -> Result<(), String> {
+        let idx = sync_drive_library()?;
+        let _ = crate::gdrive_playlists::sync_cloud_playlists(&idx);
+        Ok(())
+    })
         .await
         .map_err(|e| format!("Errore thread sincronizzazione: {e}"))??;
     Ok(build_status())
+}
+
+/// Restituisce le playlist Cloud sincronizzate da `music/_playlists/*.json` su Google Drive
+#[tauri::command]
+pub fn gdrive_get_cloud_playlists() -> Vec<crate::gdrive_playlists::CloudPlaylistDto> {
+    crate::gdrive_playlists::get_cloud_playlists()
 }
 
 /// Scollega Google Drive rimuovendo token OAuth e cache locale (opzionalmente anche Client ID/Secret)

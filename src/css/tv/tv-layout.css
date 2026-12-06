@@ -48,8 +48,7 @@ body.tv-mode #view-home > main {
 
 body.tv-mode #view-home > header,
 body.tv-mode #libraryToggleBtn,
-body.tv-mode #browseFolderBtn,
-body.tv-mode #libraryContent > div:nth-child(4) {
+body.tv-mode #browseFolderBtn {
     display: none !important;
 }
 

@@ -4,6 +4,7 @@ mod gdrive_auth;
 mod gdrive_commands;
 pub mod gdrive_models;
 pub mod gdrive_nav;
+pub mod gdrive_playlists;
 mod gdrive_proxy;
 pub mod gdrive_store;
 pub mod gdrive_sync;
@@ -41,6 +42,7 @@ pub fn run() {
             gdrive_commands::gdrive_disconnect,
             gdrive_commands::gdrive_get_nav_info,
             gdrive_commands::gdrive_set_data_saver,
+            gdrive_commands::gdrive_get_cloud_playlists,
             tv_commands::tv_start_lan_setup,
             tv_commands::tv_stop_lan_setup,
             tv_commands::tv_get_lan_setup_status,

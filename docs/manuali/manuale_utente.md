@@ -38,6 +38,10 @@ BlasMusicPlayer rende l'ascolto immediato e privo di configurazioni complesse:
 
 BlasMusicPlayer include un sistema completo per la gestione delle proprie playlist personali in locale:
 
+### ☁️ Playlist Cloud Sincronizzate su Google Drive (Mac, Smartphone e Android TV)
+* Tutte le playlist JSON presenti nella cartella `music/_playlists/` sul tuo Google Drive (come **`🎄 Natale`**, **`🏠 Home Mista`**, **`🎸 Rock`**, **`⚡ Punk`**, **`🎺 Ska`**, **`🎤 Cantautori`**) vengono sincronizzate automaticamente premendo **Sincronizza** nella schermata Drive.
+* Non duplicano alcun file audio su Drive (`0 MB` sprecati) e compaiono con l'icona nuvola ☁️ direttamente nella scheda **PLAYLIST** su tutti i tuoi dispositivi (su Android TV sono portate automaticamente in cima alla schermata per avviarle con un solo OK!).
+
 ### 🎧 Selezione Playlist
 * Nella barra laterale sinistra, sotto la cartella corrente, trovi il menu a tendina **"Seleziona Playlist"**.
 * Selezionando una playlist salvata, i brani vengono caricati immediatamente nella coda di ascolto.

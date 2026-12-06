@@ -68,3 +68,10 @@ Per garantire fluidità a 60 FPS e controllo del traffico 4G/5G anche su smartph
 * **Interruttore Risparmio Dati Mobili (`data_saver`)**: salvato indipendentemente per dispositivo in `gdrive_config.json`. Durante la sincronizzazione `gdrive_sync.rs` acquisisce il campo `size` (in byte) di ogni traccia; quando `data_saver` è attivo, `gdrive_nav.rs` filtra in RAM i file pesanti (`size_bytes > 20 MB` o formati lossless `FLAC`/`WAV`), lasciando visibili e riproducibili i soli file compressi leggeri.
 * **Ricerca con Debounce & Paginazione DOM (`libraryOrganizer.js`, `libraryRenderer.js`)**: un debounce da 150 ms evita ricalcoli ad ogni tocco di tastiera e i risultati vengono montati con `DocumentFragment` a blocchi di 80 tracce.
 * **Coda a Finestra Scorrevole (`playlistRenderer.js`)**: per code con oltre 100 brani (es. Shuffle su tutti i 2.298+ brani), il DOM renderizza solo una finestra scorrevole di 80 righe centrata sul brano corrente, azzerando i freeze di WebView al cambio traccia.
+
+---
+
+## 7. Playlist Cloud Sincronizzate (`music/_playlists/*.json` — 0 MB Duplicati)
+* **Architettura a riferimenti (`gdrive_playlists.rs`, `gdrivePlaylists.js`):** durante `gdrive_sync_library`, il backend legge i file `.json` presenti nella sottocartella `_playlists` (o `playlists`) di Google Drive usando l'attuale scope `drive.readonly`, salvandoli nella cache locale `gdrive_playlists.json`.
+* **Doppia compatibilità schema:** supporta sia il formato ricco di BlasMusicPlayer (`{ name, source, tracks: [{ title, artist, album, path: "gdrive://file/...", cover }] }`) sia il formato legacy a percorsi relativi (`"artista/album/file.mp3"`), risolto istantaneamente in RAM sull'indice `GDriveIndex`.
+* **Integrazione Multipiattaforma & Risparmio Dati:** `getSavedPlaylists()` fonde le playlist locali con le playlist Cloud ☁️ (rispettando il filtro `data_saver` > 20 MB / FLAC-WAV), rendendole subito riproducibili su macOS, Smartphone e Android TV.

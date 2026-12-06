@@ -40,6 +40,11 @@ pub fn init_store(app: &tauri::AppHandle) {
     }
 }
 
+/// Restituisce la directory di configurazione nativa (per file cache/playlist fuori dal repo)
+pub fn get_config_dir() -> Option<PathBuf> {
+    CONFIG_DIR.get().cloned()
+}
+
 /// Legge la configurazione OAuth corrente dalla cache in RAM
 pub fn get_config() -> GDriveConfig {
     CONFIG_CACHE.read().map(|r| r.clone()).unwrap_or_default()

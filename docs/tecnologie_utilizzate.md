@@ -15,7 +15,7 @@ Il nucleo di **BlasMusicPlayer v1.0** adotta un'architettura ibrida ad altissime
 * **Audiotags Crate:** Libreria Rust ad alte prestazioni per il parsing binario a basso livello dei metadati audio (ID3v1, ID3v2, Vorbis Comments, FLAC metadata, cover art APIC).
 * **Base64 Crate:** Serializzazione delle copertine binarie in URI Base64 sicuri confinati in memoria RAM.
 * **Tauri Plugin Dialog:** Interazione nativa con i selettori di cartelle e file del sistema operativo.
-* **Google Drive API v3 + OAuth 2.0 PKCE (`reqwest`, `rustls`, `sha2`, `base64`, `getrandom`):** Integrazione cloud BYOK (*Bring Your Own Key*) multipiattaforma con autenticazione sicura RFC 7636, indicizzazione massiva paginata in cache locale (`gdrive_index.json`), schema URI virtuale `gdrive://` e reverse proxy locale Zero-RAM con supporto **`HTTP 206 Partial Content`** (`gdrive_proxy.rs`).
+* **Google Drive API v3 + OAuth 2.0 PKCE (`reqwest`, `rustls`, `sha2`, `base64`, `getrandom`):** Integrazione cloud BYOK (*Bring Your Own Key*) multipiattaforma con autenticazione sicura RFC 7636, indicizzazione massiva paginata in cache locale (`gdrive_index.json`), **sincronizzazione automatica delle playlist Cloud** da `music/_playlists/*.json` (`gdrive_playlists.rs`, compatibile sia con URI `gdrive://` sia con percorsi relativi legacy a `0 MB` di audio duplicati), schema URI virtuale `gdrive://` e reverse proxy locale Zero-RAM con supporto **`HTTP 206 Partial Content`** (`gdrive_proxy.rs`).
 
 ### 🌐 Frontend Modulare: HTML5, CSS3, Vanilla JS & Web Audio API
 * **Web Audio API:**

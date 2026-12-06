@@ -70,7 +70,7 @@ export async function setupPlaylistsManager(loadTrackCallback, renderUICallback,
                 li.innerHTML = `
                     <div class="flex items-center justify-between gap-2 min-w-0 w-full sm:w-auto flex-1">
                         <div class="flex items-center gap-2 min-w-0 flex-1">
-                            <i class="fas fa-list-ul text-theme-accent shrink-0 text-sm"></i>
+                            <i class="fas ${p.isCloud ? 'fa-cloud text-acid-green' : 'fa-list-ul text-theme-accent'} shrink-0 text-sm"></i>
                             <span class="font-bold text-sm text-theme-text truncate" title="${p.name}">${p.name}</span>
                             <span class="text-[10px] uppercase opacity-75 bg-theme-bg px-2 py-0.5 rounded font-semibold border border-box-border shrink-0">${p.tracks.length} brani</span>
                         </div>
@@ -141,6 +141,7 @@ export async function setupPlaylistsManager(loadTrackCallback, renderUICallback,
         }
     });
 
+    window.addEventListener('gdrive-updated', () => refreshPlaylistsUI());
     refreshPlaylistsUI();
     return { refreshPlaylistsUI };
 }

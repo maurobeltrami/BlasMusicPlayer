@@ -1,5 +1,6 @@
 // data/playlist.js - Gestione della coda di riproduzione, shuffle e salvataggio locale
 import * as stateManager from '../core/stateManager.js';
+import { fetchCloudPlaylists } from '../events/gdrivePlaylists.js';
 
 export let currentPlaylist = [];
 export let originalPlaylistOrder = [];
@@ -78,9 +79,16 @@ export function getCurrentTrack() {
 export function setPlaying(playing) { isPlaying = playing; }
 export function setCoverUrl(url) { currentCoverUrl = url; }
 
-// Salvataggio 100% Locale e Nativo delle Playlist
+// Unisce le playlist locali salvate con le playlist Cloud sincronizzate da Google Drive
 export async function getSavedPlaylists() {
-    return stateManager.getSavedPlaylists();
+    const local = stateManager.getSavedPlaylists();
+    const cloud = await fetchCloudPlaylists();
+    const localNames = new Set(local.map(p => (p.name || '').toLowerCase()));
+    const merged = [...local];
+    cloud.forEach(cp => {
+        if (!localNames.has((cp.name || '').toLowerCase())) merged.push(cp);
+    });
+    return merged;
 }
 
 export async function savePlaylistToServer(name, tracks) {
