@@ -17,6 +17,15 @@ pub mod tv_lan_setup;
 pub mod tv_profile_io;
 pub mod validator;
 pub mod validator_index;
+pub mod video_catalog;
+pub mod video_catalog_helpers;
+mod video_commands;
+pub mod video_models;
+pub mod video_parser;
+pub mod video_store;
+mod video_subtitles;
+pub mod video_sync;
+pub mod video_tmdb;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -48,9 +57,17 @@ pub fn run() {
             tv_commands::tv_get_lan_setup_status,
             tv_commands::tv_export_drive_profile,
             tv_commands::tv_import_drive_json,
+            video_commands::video_get_catalog,
+            video_commands::video_save_config,
+            video_commands::video_clear_tmdb_key,
+            video_commands::video_sync_drive,
+            video_commands::video_save_progress,
+            video_commands::video_get_stream_url,
+            video_commands::video_get_subtitle_url,
         ])
         .setup(|app| {
             gdrive_store::init_store(app.handle());
+            video_store::init_video_store();
             if cfg!(debug_assertions) {
                 app.handle().plugin(
                     tauri_plugin_log::Builder::default()

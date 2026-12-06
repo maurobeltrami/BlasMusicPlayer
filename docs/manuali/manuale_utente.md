@@ -135,3 +135,18 @@ Quando installi l'APK su una **Android TV / Google TV**, BlasMusicPlayer rileva 
 2. **Metodo più veloce (10 secondi):** su BlasMusicPlayer (Mac o Smartphone già collegato a Drive) apri *Drive* → clicca **"Esporta profilo Drive per Android TV (JSON)"** → dal telefono inquadra il QR sulla TV, inserisci il PIN a 4 cifre e carica `BlasMusicPlayer_TV_Profile.json`. La TV si collega e sincronizza subito tutta la libreria!
 3. **In alternativa:** carica il file `client_secret_*.json` (o incolla Client ID/Secret) dalla stessa pagina web del telefono e completa l'accesso Google direttamente dal browser del telefono.
 4. **Pre-compilazione automatica per chi compila l'APK in locale:** copiando il proprio profilo JSON nel file gitignored `src-tauri/gdrive_local_defaults.json` prima della build Android, i codici sono già visibili e pronti sulla TV fin dal primo avvio (senza mai esporre credenziali su GitHub).
+
+---
+
+## 🎬 9. Sezione VIDEO / BlasTV (Film, Serie TV e Altri Video a Schermo Intero)
+
+Dalla scheda **VIDEO** nella barra di navigazione superiore accedi al catalogo cinematografico stile Netflix / Prime Video collegato alla tua cartella Google Drive **`blastv`** (riutilizzando lo stesso account Drive già collegato per la musica):
+
+1. **Organizzazione consigliata su Google Drive (`blastv/`):**
+   * `blastv/Film/<Genere>/Titolo (Anno).mp4` (es. `blastv/Film/Fantascienza/Matrix (1999).mp4`).
+   * `blastv/Serie TV/<Genere>/<Nome Serie>/Stagione 01/S01E01 - Titolo.mp4`.
+   * `blastv/Altri Video/` per concerti, documentari o clip personali.
+   * **Locandine e Sottotitoli:** aggiungi `poster.jpg` / `backdrop.jpg` e file `.srt` o `.vtt` nella stessa cartella del video; i `.srt` vengono convertiti automaticamente in WebVTT.
+2. **Poster HD e Generi Automatici (TMDB opzionale):** clicca su **Cartella & TMDB** per cambiare la cartella Drive o inserire una chiave API gratuita di *themoviedb.org* (salvata solo sul tuo dispositivo) per scaricare automaticamente copertine HD, sfondi, trame e generi multipli.
+3. **Esplorazione e Ricerca:** filtra per **Tutti / Film / Serie TV / Altri Video**, scegli un **Genere** o digita nella barra di ricerca istantanea. La riga **Continua a guardare** salva automaticamente il punto esatto lasciato.
+4. **Comandi Player Fullscreen:** `Spazio` Play/Pausa • `←` / `→` `-10s` / `+10s` • `F` Schermo intero • `Esc` Esci / Chiudi • Doppio clic sul video per Fullscreen.

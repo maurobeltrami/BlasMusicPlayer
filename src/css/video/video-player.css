@@ -1,0 +1,112 @@
+/* video-player.css - Overlay Fullscreen cinematografico, OSD auto-hide e stile sottotitoli WebVTT */
+
+#videoPlayerOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+#videoPlayerOverlay.hidden {
+    display: none;
+}
+
+/* Nasconde cursore e barra OSD durante la riproduzione inattiva */
+#videoPlayerOverlay.osd-hidden {
+    cursor: none;
+}
+
+#videoPlayerOverlay.osd-hidden .video-osd {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#videoPlayerEl {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+
+/* Stile leggibile dei sottotitoli WebVTT (conversione al volo da .srt) */
+#videoPlayerEl::cue {
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Barre OSD superiore e inferiore con sfumatura morbida */
+.video-osd {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    transition: opacity 0.25s ease;
+}
+
+.video-osd-top {
+    top: 0;
+    padding: max(16px, env(safe-area-inset-top, 16px)) 20px 28px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.video-osd-bottom {
+    bottom: 0;
+    padding: 28px 20px max(16px, env(safe-area-inset-bottom, 16px));
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Barra di avanzamento seekabile del player video */
+.video-seek-bar {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: height 0.15s ease;
+}
+
+.video-seek-bar:hover {
+    height: 11px;
+}
+
+.video-seek-fill {
+    height: 100%;
+    background: var(--accent-red);
+    width: 0%;
+    pointer-events: none;
+}
+
+/* Feedback centrale temporaneo (-10s / +10s / Pausa / Play) */
+#videoCenterToast {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 25;
+    background: rgba(0, 0, 0, 0.76);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+/* Pulsante "Prossimo Episodio" in basso a destra negli ultimi secondi */
+#videoNextEpBtn {
+    position: absolute;
+    right: 24px;
+    bottom: 98px;
+    z-index: 26;
+}

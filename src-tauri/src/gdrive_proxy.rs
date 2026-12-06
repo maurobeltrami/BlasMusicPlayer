@@ -31,6 +31,11 @@ fn mime_from_uri(uri: &str, is_cover: bool) -> &'static str {
         "ogg" => "audio/ogg",
         "flac" => "audio/flac",
         "m4a" | "aac" => "audio/mp4",
+        "mp4" | "m4v" => "video/mp4",
+        "webm" => "video/webm",
+        "mkv" => "video/x-matroska",
+        "mov" => "video/quicktime",
+        "ogv" => "video/ogg",
         _ => "audio/mpeg",
     }
 }
@@ -105,7 +110,7 @@ pub fn proxy_gdrive_media(request: tiny_http::Request, uri: &str, is_cover: bool
         .and_then(|v| v.to_str().ok())
         .map(|s| s.to_string());
 
-    let content_len = upstream_resp.content_length().map(|l| l as usize);
+    let content_len = upstream_resp.content_length().and_then(|l| usize::try_from(l).ok());
 
     let mut headers = vec![
         Header::from_bytes(&b"Content-Type"[..], upstream_ct.as_bytes()).unwrap(),

@@ -16,6 +16,7 @@ import { setupPlaylistsManager } from './events/playlistsManager.js';
 import { setupPlaylistModal, openAddToPlaylistModal } from './events/playlistModal.js';
 import { setupGDriveModal } from './events/gdriveModal.js';
 import { initTvMode } from './tv/tvBootstrap.js';
+import { setupVideoPage } from './video/videoPage.js';
 
 window.addEventListener('DOMContentLoaded', async () => {
     initTheme();
@@ -87,6 +88,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     const nav = await setupNavigation(loadTrackCallback, renderUICallback);
     setupGDriveModal((drivePath) => nav?.navigate?.(drivePath));
     initTvMode((drivePath) => nav?.navigate?.(drivePath));
+    setupVideoPage();
 
     // Accordion / Menu a Tendina per Comprimere la Libreria Cartelle & Playlist
     const libToggleBtn = document.getElementById('libraryToggleBtn');

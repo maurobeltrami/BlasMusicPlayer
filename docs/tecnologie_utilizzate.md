@@ -16,6 +16,7 @@ Il nucleo di **BlasMusicPlayer v1.0** adotta un'architettura ibrida ad altissime
 * **Base64 Crate:** Serializzazione delle copertine binarie in URI Base64 sicuri confinati in memoria RAM.
 * **Tauri Plugin Dialog:** Interazione nativa con i selettori di cartelle e file del sistema operativo.
 * **Google Drive API v3 + OAuth 2.0 PKCE (`reqwest`, `rustls`, `sha2`, `base64`, `getrandom`):** Integrazione cloud BYOK (*Bring Your Own Key*) multipiattaforma con autenticazione sicura RFC 7636, indicizzazione massiva paginata in cache locale (`gdrive_index.json`), **sincronizzazione automatica delle playlist Cloud** da `music/_playlists/*.json` (`gdrive_playlists.rs`, compatibile sia con URI `gdrive://` sia con percorsi relativi legacy a `0 MB` di audio duplicati), schema URI virtuale `gdrive://` e reverse proxy locale Zero-RAM con supporto **`HTTP 206 Partial Content`** (`gdrive_proxy.rs`).
+* **Sottosistema Cinema / BlasTV (`video_models.rs`, `video_store.rs`, `video_sync.rs`, `video_parser.rs`, `video_catalog.rs`, `video_subtitles.rs`, `video_tmdb.rs`, `video_commands.rs`):** Indicizzazione dual-root della cartella Google Drive `blastv`, streaming video Zero-RAM HTTP 206 su `/video?path=...`, conversione al volo dei sottotitoli `.srt` → WebVTT su `/subtitle?path=...`, arricchimento opzionale BYOK tramite **TMDB API v3** con cache permanente locale (`video_tmdb_cache.json`) e persistenza locale-first dell'avanzamento di visione (`video_progress.json`).
 
 ### 🌐 Frontend Modulare: HTML5, CSS3, Vanilla JS & Web Audio API
 * **Web Audio API:**

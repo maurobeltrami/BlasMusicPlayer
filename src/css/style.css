@@ -10,6 +10,8 @@
 @import url('tv/tv-focus.css');
 @import url('tv/tv-overlay.css');
 @import url('tv/tv-drive.css');
+@import url('video/video-netflix.css');
+@import url('video/video-player.css');
 
 /* Prevenzione overflow orizzontale e gesture di zoom indesiderate */
 *, *::before, *::after {

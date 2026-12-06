@@ -88,12 +88,17 @@ fn handle_request(request: tiny_http::Request) {
         }
         return;
     }
-    if !url.starts_with("/audio?path=") {
-        let _ = request.respond(Response::empty(404));
+    if url.starts_with("/subtitle?path=") {
+        let p = percent_decode(&url["/subtitle?path=".len()..]);
+        crate::video_subtitles::serve_subtitle(request, &p);
         return;
     }
-
-    let file_path = percent_decode(&url["/audio?path=".len()..]);
+    let raw_media = url.strip_prefix("/audio?path=").or_else(|| url.strip_prefix("/video?path="));
+    let Some(encoded_path) = raw_media else {
+        let _ = request.respond(Response::empty(404));
+        return;
+    };
+    let file_path = percent_decode(encoded_path);
     if crate::gdrive_nav::is_gdrive_path(&file_path) {
         crate::gdrive_proxy::proxy_gdrive_media(request, &file_path, false);
         return;
@@ -106,8 +111,9 @@ fn handle_request(request: tiny_http::Request) {
     let file_len = file.metadata().map(|m| m.len()).unwrap_or(0);
     let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase();
     let mime = match ext.as_str() {
-        "wav" => "audio/wav", "ogg" => "audio/ogg", "flac" => "audio/flac",
-        "m4a" | "aac" => "audio/mp4", _ => "audio/mpeg",
+        "wav" => "audio/wav", "ogg" => "audio/ogg", "flac" => "audio/flac", "m4a" | "aac" => "audio/mp4",
+        "mp4" | "m4v" => "video/mp4", "webm" => "video/webm", "mkv" => "video/x-matroska", "mov" => "video/quicktime",
+        _ => "audio/mpeg",
     };
 
     if let Some(hdr) = request.headers().iter().find(|h| h.field.equiv("Range")) {

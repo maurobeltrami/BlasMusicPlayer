@@ -1,0 +1,143 @@
+/* video-netflix.css - Stili stile Netflix / Prime Video per la pagina Cinema di BlasMediaPlayer */
+
+/* Hero Banner 16:9 cinematografico con sfumatura scura per leggibilità titolo e CTA */
+.video-hero {
+    position: relative;
+    min-height: 290px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #11131a 0%, #1d1624 100%);
+    border: 2px solid var(--box-border-color);
+    background-size: cover;
+    background-position: center 25%;
+}
+
+.video-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(6, 7, 11, 0.94) 0%, rgba(6, 7, 11, 0.72) 52%, rgba(6, 7, 11, 0.28) 100%),
+                linear-gradient(0deg, rgba(6, 7, 11, 0.96) 0%, rgba(6, 7, 11, 0.1) 55%);
+}
+
+/* Righe orizzontali stile Swimlane (scroll fluide senza scrollbar invasiva) */
+.video-row-wrap {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.video-row-track {
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 0.45rem 0.25rem 0.75rem;
+    scrollbar-width: none;
+}
+
+.video-row-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Frecce laterali di scorrimento riga su desktop */
+.video-row-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 15;
+    width: 34px;
+    height: 54px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.video-row-arrow:hover {
+    opacity: 1;
+    background: var(--accent-red);
+}
+
+.video-row-arrow.left { left: 4px; }
+.video-row-arrow.right { right: 4px; }
+
+/* Card poster 2:3 (Film/Serie) e wide 16:9 (Continua a guardare / Altri Video) */
+.video-card {
+    flex: 0 0 156px;
+    background: var(--box-bg);
+    border: 1px solid var(--box-border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.video-card.wide {
+    flex: 0 0 245px;
+}
+
+.video-card:hover,
+.video-card:focus-visible {
+    transform: scale(1.05);
+    border-color: var(--accent-red);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    z-index: 5;
+    outline: none;
+}
+
+.video-card-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background: linear-gradient(145deg, #1b1e2b, #0c0d12);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-card.wide .video-card-poster {
+    aspect-ratio: 16 / 9;
+}
+
+.video-card-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Barra rossa di avanzamento sul bordo inferiore della locandina */
+.video-card-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.video-card-progress > span {
+    display: block;
+    height: 100%;
+    background: var(--accent-red);
+}
+
+/* Griglia risultati ricerca istantanea */
+.video-search-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .video-hero { min-height: 360px; }
+    .video-card { flex: 0 0 176px; }
+    .video-card.wide { flex: 0 0 272px; }
+}

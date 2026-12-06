@@ -16,7 +16,7 @@ export function navigateTo(targetViewId) {
 
     // Mostra/nasconde il mini-player sticky in base alla vista corrente
     const bottomPlayer = document.getElementById('bottom-player');
-    if (targetViewId === 'view-home') {
+    if (targetViewId === 'view-home' || targetViewId === 'view-video') {
         bottomPlayer.classList.add('hidden');
         bottomPlayer.classList.remove('flex');
     } else {
